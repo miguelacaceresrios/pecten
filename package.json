@@ -4,6 +4,7 @@
   "description": "Todas las páginas de tu web, vivas y en una sola pantalla mientras editas.",
   "version": "0.2.0",
   "publisher": "miguelacaceresr",
+  "license": "MIT",
   "private": true,
   "icon": "media/icon.png",
   "engines": { "vscode": "^1.90.0" },
