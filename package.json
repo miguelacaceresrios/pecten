@@ -1,0 +1,48 @@
+{
+  "name": "pecten",
+  "displayName": "Pecten",
+  "description": "Todas las páginas de tu web, vivas y en una sola pantalla mientras editas.",
+  "version": "0.2.0",
+  "publisher": "miguelacaceresr",
+  "private": true,
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "keywords": ["preview", "live", "routes", "localhost", "web"],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "extensionKind": ["ui", "workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Pecten puede ejecutar el comando de desarrollo del proyecto." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "pecten.open", "title": "Ver todas las páginas", "category": "Pecten", "icon": "$(multiple-windows)" },
+      { "command": "pecten.server", "title": "Cambiar servidor", "category": "Pecten" }
+    ],
+    "keybindings": [{ "command": "pecten.open", "key": "ctrl+k shift+v", "mac": "cmd+k shift+v" }],
+    "menus": {
+      "editor/title": [{
+        "command": "pecten.open", "group": "navigation",
+        "when": "resourceExtname =~ /^\\.(html|cshtml|razor|astro|vue|svelte|tsx|jsx|css|scss)$/"
+      }]
+    },
+    "configuration": {
+      "title": "Pecten",
+      "properties": {
+        "pecten.url": { "type": "string", "default": "", "scope": "resource", "description": "URL del servidor de desarrollo. Vacío: se detecta sola." },
+        "pecten.routes": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "resource", "description": "Rutas fijas que se suman a las detectadas, por ejemplo /producto/42." },
+        "pecten.exclude": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "resource", "description": "Rutas que no se deben mostrar. Admite * al final, por ejemplo /admin*." }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test test/*.test.js",
+    "package": "npm run build && vsce package --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20", "@types/vscode": "1.90.0", "@vscode/vsce": "^3", "typescript": "^5"
+  }
+}

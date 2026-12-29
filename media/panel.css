@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;padding:0}
+body{background:var(--vscode-editor-background);color:var(--vscode-foreground);font:var(--vscode-font-size,13px)/1.4 var(--vscode-font-family,system-ui)}
+#app{height:100%;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 12px;border-bottom:1px solid var(--vscode-panel-border,#8884)}
+.group{display:flex;align-items:center;gap:2px}
+.push{margin-left:auto;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:2px;padding:3px 7px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--vscode-toolbar-hoverBackground,#8883)}
+button:focus-visible,input:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:-1px}
+button[aria-pressed=true]{background:var(--vscode-inputOption-activeBackground,#0078d455);color:var(--vscode-inputOption-activeForeground,inherit)}
+input[type=text]{font:inherit;flex:1 1 140px;max-width:220px;color:var(--vscode-input-foreground);background:var(--vscode-input-background);border:1px solid var(--vscode-input-border,#8886);border-radius:2px;padding:3px 7px}
+input[type=range]{width:110px;accent-color:var(--vscode-button-background)}
+label{display:flex;align-items:center;gap:7px;color:var(--vscode-descriptionForeground)}
+.more{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;padding:4px 12px;border-bottom:1px solid var(--vscode-panel-border,#8884);color:var(--vscode-descriptionForeground)}
+.more:empty{display:none}
+.more button{color:var(--vscode-textLink-foreground)}
+main{flex:1;overflow:auto;padding:12px;display:grid;gap:14px 12px;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(var(--size,420px),100%),1fr))}
+.card{min-width:0;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;height:28px;gap:2px}
+.name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-left:0;font-family:var(--vscode-editor-font-family,monospace)}
+.name:hover{background:none;text-decoration:underline}
+.note{color:var(--vscode-errorForeground);padding:2px 6px;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tools{margin-left:auto;display:flex;opacity:0}
+.card:hover .tools,.card:focus-within .tools,.focus .tools{opacity:1}
+.tools button{padding:4px;display:flex}
+.box{position:relative;overflow:hidden;background:#fff;border:1px solid var(--vscode-panel-border,#8884)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.focus .row{justify-content:center}
+.row .box{flex:none}
+.log{max-height:140px;overflow:auto;margin-bottom:6px;padding:6px 8px;background:var(--vscode-textCodeBlock-background,#8882);font-family:var(--vscode-editor-font-family,monospace);font-size:12px;user-select:text;overflow-wrap:anywhere}
+.log div+div{margin-top:4px}
+button:disabled{cursor:default;opacity:.5}
+button.note:disabled{opacity:1;background:none}
+.current .name{font-weight:700}
+.current .box{border-color:var(--vscode-focusBorder,#0078d4)}
+.bad .box{border-color:var(--vscode-errorForeground)}
+iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.focus{display:block;overflow:hidden}
+.focus .card:not(.on){display:none}
+.empty{color:var(--vscode-descriptionForeground)}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.2}
